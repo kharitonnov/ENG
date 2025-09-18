@@ -1,0 +1,17 @@
+{% extends 'words/base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Добавить слово</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="term" class="form-label">Слово</label>
+        <input type="text" name="term" id="term" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label for="definition" class="form-label">Перевод</label>
+        <textarea name="definition" id="definition" class="form-control" rows="1" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Добавить</button>
+</form>
+{% endblock %}

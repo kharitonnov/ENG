@@ -1,0 +1,32 @@
+{% extends 'words/base.html' %}
+
+{% block content %}
+    <h2 class="mb-4">Мои слова</h2>
+    {% if words %}
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for word in words %}
+                <div class="col">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <h3 class="card-title fw-bold">{{ word.term }}</h3>
+                                <p class="card-text fs-5 text-muted">{{ word.definition }}</p>
+                            </div>
+                            <form method="post" action="{% url 'delete_word' word.id %}" class="text-end">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="fixed-bottom text-center bg-white border-top p-2">
+            <a href="{% url 'learn_words' %}" class="btn btn-primary w-50">Учить слова</a>
+        </div>
+
+    {% else %}
+        <p>Вы ещё не добавили ни одного слова.</p>
+    {% endif %}
+{% endblock %}
